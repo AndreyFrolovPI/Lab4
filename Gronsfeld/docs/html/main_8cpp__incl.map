@@ -1,0 +1,19 @@
+<map id="main.cpp" name="main.cpp">
+<area shape="rect" id="Node000001" title="Демонстрация шифра Гронсфельда на русском алфавите." alt="" coords="99,5,181,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,85,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,33,73,72,70,68,123,29"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="109,79,171,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="143,31,143,65,137,65,137,31"/>
+<area shape="rect" id="Node000004" href="$modAlphaCipher_8h.html" title="Объявление класса шифрования методом Гронсфельда." alt="" coords="195,79,336,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="161,28,234,69,232,74,159,33"/>
+<area shape="rect" id="Node000005" href="$cipher__error_8h.html" title="Исключение для ошибок шифрования." alt="" coords="99,152,210,177"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="249,106,186,147,183,142,246,102"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="234,152,297,177"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="268,104,268,138,263,138,263,104"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="321,152,372,177"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="280,102,325,141,321,145,277,106"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="63,225,150,251"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="149,179,124,216,120,213,145,176"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="175,225,233,251"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="165,176,190,213,186,216,161,179"/>
+</map>

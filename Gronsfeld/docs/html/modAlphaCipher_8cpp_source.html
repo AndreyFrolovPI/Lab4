@@ -1,0 +1,179 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Шифр Гронсфельда: Исходный файл modAlphaCipher.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Шифр Гронсфельда<span id="projectnumber">&#160;4.0</span>
+   </div>
+   <div id="projectbrief">Фролов А. П., 25ПИ1 — ТиМП, лабораторная работа №4</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">modAlphaCipher.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="modAlphaCipher_8cpp.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="modAlphaCipher_8h.html">modAlphaCipher.h</a>&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
+<div class="foldopen" id="foldopen00010" data-start="{" data-end="}">
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="modAlphaCipher_8cpp.html#aef8ea3bec6094068d79a2bf234fa8090">   10</a></span><span class="keyword">static</span> <span class="keywordtype">wchar_t</span> <a class="code hl_function" href="modAlphaCipher_8cpp.html#aef8ea3bec6094068d79a2bf234fa8090">upper</a>(<span class="keywordtype">wchar_t</span> c) {</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    <span class="keywordflow">if</span> (c &gt;= L<span class="stringliteral">&#39;а&#39;</span> &amp;&amp; c &lt;= L<span class="stringliteral">&#39;я&#39;</span>) <span class="keywordflow">return</span> c - L<span class="stringliteral">&#39;а&#39;</span> + L<span class="stringliteral">&#39;А&#39;</span>;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <span class="keywordflow">return</span> c == L<span class="stringliteral">&#39;ё&#39;</span> ? L<span class="stringliteral">&#39;Ё&#39;</span> : c;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>}</div>
+</div>
+<div class="foldopen" id="foldopen00014" data-start="{" data-end="}">
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="classmodAlphaCipher.html#a314fca132f4e74faca280b7c1fad7cb5">   14</a></span><a class="code hl_function" href="classmodAlphaCipher.html#a4f0a86c20f5d836f66cb1e640d875e6b">modAlphaCipher::modAlphaCipher</a>(<span class="keyword">const</span> std::wstring&amp; skey) {</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> i = 0; i &lt; <a class="code hl_variable" href="classmodAlphaCipher.html#ab7e0c7d3c87f4c8b7435d84f31c6cb62">numAlpha</a>.size(); i++)</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>        <a class="code hl_variable" href="classmodAlphaCipher.html#a3801c25e18c3cc1f70d84b725d79ff95">alphaNum</a>[<a class="code hl_variable" href="classmodAlphaCipher.html#ab7e0c7d3c87f4c8b7435d84f31c6cb62">numAlpha</a>[i]] = i;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <a class="code hl_variable" href="classmodAlphaCipher.html#aaddfb3bc0a3806b17e94c56fea5bad87">key</a> = <a class="code hl_function" href="classmodAlphaCipher.html#a12ace58352c18bac7a7b61f312a4c8d6">convert</a>(<a class="code hl_function" href="classmodAlphaCipher.html#a36544c603bcd87edcc33df0c8fa26c9f">getValidKey</a>(skey));</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <span class="comment">// ЛР3: больше половины нулевых сдвигов — слабый ключ.</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordflow">if</span> (<span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(std::count(<a class="code hl_variable" href="classmodAlphaCipher.html#aaddfb3bc0a3806b17e94c56fea5bad87">key</a>.begin(), <a class="code hl_variable" href="classmodAlphaCipher.html#aaddfb3bc0a3806b17e94c56fea5bad87">key</a>.end(), 0)) &gt; <a class="code hl_variable" href="classmodAlphaCipher.html#aaddfb3bc0a3806b17e94c56fea5bad87">key</a>.size() / 2)</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        <span class="keywordflow">throw</span> <a class="code hl_class" href="classcipher__error.html">cipher_error</a>(<span class="stringliteral">&quot;Weak key&quot;</span>);</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>}</div>
+</div>
+<div class="foldopen" id="foldopen00022" data-start="{" data-end="}">
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="classmodAlphaCipher.html#a36544c603bcd87edcc33df0c8fa26c9f">   22</a></span>std::wstring <a class="code hl_function" href="classmodAlphaCipher.html#a36544c603bcd87edcc33df0c8fa26c9f">modAlphaCipher::getValidKey</a>(<span class="keyword">const</span> std::wstring&amp; s) {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordflow">if</span> (s.empty()) <span class="keywordflow">throw</span> <a class="code hl_class" href="classcipher__error.html">cipher_error</a>(<span class="stringliteral">&quot;Empty key&quot;</span>);</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    std::wstring tmp(s);</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; c : tmp) {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        c = <a class="code hl_function" href="modAlphaCipher_8cpp.html#aef8ea3bec6094068d79a2bf234fa8090">upper</a>(c);</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        <span class="keywordflow">if</span> (!<a class="code hl_variable" href="classmodAlphaCipher.html#a3801c25e18c3cc1f70d84b725d79ff95">alphaNum</a>.count(c)) <span class="keywordflow">throw</span> <a class="code hl_class" href="classcipher__error.html">cipher_error</a>(<span class="stringliteral">&quot;Invalid key&quot;</span>);</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    }</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordflow">return</span> tmp;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>}</div>
+</div>
+<div class="foldopen" id="foldopen00031" data-start="{" data-end="}">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classmodAlphaCipher.html#a8e2be98736fee4107c92f5a8fcba4d1d">   31</a></span>std::wstring <a class="code hl_function" href="classmodAlphaCipher.html#a8e2be98736fee4107c92f5a8fcba4d1d">modAlphaCipher::getValidOpenText</a>(<span class="keyword">const</span> std::wstring&amp; s) {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    std::wstring tmp;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span> c : s) {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        c = <a class="code hl_function" href="modAlphaCipher_8cpp.html#aef8ea3bec6094068d79a2bf234fa8090">upper</a>(c);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="classmodAlphaCipher.html#a3801c25e18c3cc1f70d84b725d79ff95">alphaNum</a>.count(c)) tmp += c;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    }</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordflow">if</span> (tmp.empty()) <span class="keywordflow">throw</span> <a class="code hl_class" href="classcipher__error.html">cipher_error</a>(<span class="stringliteral">&quot;Empty open text&quot;</span>);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordflow">return</span> tmp;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>}</div>
+</div>
+<div class="foldopen" id="foldopen00040" data-start="{" data-end="}">
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classmodAlphaCipher.html#a67de093db93e0dab43381326d4da1835">   40</a></span>std::wstring <a class="code hl_function" href="classmodAlphaCipher.html#a67de093db93e0dab43381326d4da1835">modAlphaCipher::getValidCipherText</a>(<span class="keyword">const</span> std::wstring&amp; s) {</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordflow">if</span> (s.empty()) <span class="keywordflow">throw</span> <a class="code hl_class" href="classcipher__error.html">cipher_error</a>(<span class="stringliteral">&quot;Empty cipher text&quot;</span>);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span> c : s)</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        <span class="keywordflow">if</span> (!<a class="code hl_variable" href="classmodAlphaCipher.html#a3801c25e18c3cc1f70d84b725d79ff95">alphaNum</a>.count(c)) <span class="keywordflow">throw</span> <a class="code hl_class" href="classcipher__error.html">cipher_error</a>(<span class="stringliteral">&quot;Invalid cipher text&quot;</span>);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keywordflow">return</span> s;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>}</div>
+</div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="}">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classmodAlphaCipher.html#a5edc499881373a275a3cd14f0cab6c19">   46</a></span>std::wstring <a class="code hl_function" href="classmodAlphaCipher.html#a5edc499881373a275a3cd14f0cab6c19">modAlphaCipher::encrypt</a>(<span class="keyword">const</span> std::wstring&amp; open_text) {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keyword">auto</span> work = <a class="code hl_function" href="classmodAlphaCipher.html#a12ace58352c18bac7a7b61f312a4c8d6">convert</a>(<a class="code hl_function" href="classmodAlphaCipher.html#a8e2be98736fee4107c92f5a8fcba4d1d">getValidOpenText</a>(open_text));</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> i = 0; i &lt; work.size(); i++)</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        work[i] = (work[i] + <a class="code hl_variable" href="classmodAlphaCipher.html#aaddfb3bc0a3806b17e94c56fea5bad87">key</a>[i % <a class="code hl_variable" href="classmodAlphaCipher.html#aaddfb3bc0a3806b17e94c56fea5bad87">key</a>.size()]) % <a class="code hl_variable" href="classmodAlphaCipher.html#ab7e0c7d3c87f4c8b7435d84f31c6cb62">numAlpha</a>.size();</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="classmodAlphaCipher.html#a12ace58352c18bac7a7b61f312a4c8d6">convert</a>(work);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>}</div>
+</div>
+<div class="foldopen" id="foldopen00052" data-start="{" data-end="}">
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classmodAlphaCipher.html#a941eab79d9ec1a8de4e1f9cf2a80ff35">   52</a></span>std::wstring <a class="code hl_function" href="classmodAlphaCipher.html#a941eab79d9ec1a8de4e1f9cf2a80ff35">modAlphaCipher::decrypt</a>(<span class="keyword">const</span> std::wstring&amp; cipher_text) {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keyword">auto</span> work = <a class="code hl_function" href="classmodAlphaCipher.html#a12ace58352c18bac7a7b61f312a4c8d6">convert</a>(<a class="code hl_function" href="classmodAlphaCipher.html#a67de093db93e0dab43381326d4da1835">getValidCipherText</a>(cipher_text));</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> i = 0; i &lt; work.size(); i++)</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        work[i] = (work[i] + <a class="code hl_variable" href="classmodAlphaCipher.html#ab7e0c7d3c87f4c8b7435d84f31c6cb62">numAlpha</a>.size() - <a class="code hl_variable" href="classmodAlphaCipher.html#aaddfb3bc0a3806b17e94c56fea5bad87">key</a>[i % <a class="code hl_variable" href="classmodAlphaCipher.html#aaddfb3bc0a3806b17e94c56fea5bad87">key</a>.size()]) % <a class="code hl_variable" href="classmodAlphaCipher.html#ab7e0c7d3c87f4c8b7435d84f31c6cb62">numAlpha</a>.size();</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="classmodAlphaCipher.html#a12ace58352c18bac7a7b61f312a4c8d6">convert</a>(work);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>}</div>
+</div>
+<div class="foldopen" id="foldopen00058" data-start="{" data-end="}">
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="classmodAlphaCipher.html#a12ace58352c18bac7a7b61f312a4c8d6">   58</a></span>std::vector&lt;int&gt; <a class="code hl_function" href="classmodAlphaCipher.html#a12ace58352c18bac7a7b61f312a4c8d6">modAlphaCipher::convert</a>(<span class="keyword">const</span> std::wstring&amp; s) {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    std::vector&lt;int&gt; result;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span> c : s) result.push_back(<a class="code hl_variable" href="classmodAlphaCipher.html#a3801c25e18c3cc1f70d84b725d79ff95">alphaNum</a>.at(c));</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>}</div>
+</div>
+<div class="foldopen" id="foldopen00063" data-start="{" data-end="}">
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classmodAlphaCipher.html#ac86303da1bf6467d3afd928a0e781f97">   63</a></span>std::wstring <a class="code hl_function" href="classmodAlphaCipher.html#a12ace58352c18bac7a7b61f312a4c8d6">modAlphaCipher::convert</a>(<span class="keyword">const</span> std::vector&lt;int&gt;&amp; v) {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    std::wstring result;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span> i : v) result.push_back(<a class="code hl_variable" href="classmodAlphaCipher.html#ab7e0c7d3c87f4c8b7435d84f31c6cb62">numAlpha</a>[i]);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>}</div>
+</div>
+<div class="ttc" id="aclasscipher__error_html"><div class="ttname"><a href="classcipher__error.html">cipher_error</a></div><div class="ttdoc">Ошибка входных данных шифратора.</div><div class="ttdef"><b>Definition</b> <a href="cipher__error_8h_source.html#l00012">cipher_error.h:12</a></div></div>
+<div class="ttc" id="aclassmodAlphaCipher_html_a12ace58352c18bac7a7b61f312a4c8d6"><div class="ttname"><a href="classmodAlphaCipher.html#a12ace58352c18bac7a7b61f312a4c8d6">modAlphaCipher::convert</a></div><div class="ttdeci">std::vector&lt; int &gt; convert(const std::wstring &amp;s)</div><div class="ttdoc">Преобразование строки в числовой вектор.</div><div class="ttdef"><b>Definition</b> <a href="modAlphaCipher_8cpp_source.html#l00058">modAlphaCipher.cpp:58</a></div></div>
+<div class="ttc" id="aclassmodAlphaCipher_html_a36544c603bcd87edcc33df0c8fa26c9f"><div class="ttname"><a href="classmodAlphaCipher.html#a36544c603bcd87edcc33df0c8fa26c9f">modAlphaCipher::getValidKey</a></div><div class="ttdeci">std::wstring getValidKey(const std::wstring &amp;s)</div><div class="ttdoc">Проверка ключа и перевод в верхний регистр.</div><div class="ttdef"><b>Definition</b> <a href="modAlphaCipher_8cpp_source.html#l00022">modAlphaCipher.cpp:22</a></div></div>
+<div class="ttc" id="aclassmodAlphaCipher_html_a3801c25e18c3cc1f70d84b725d79ff95"><div class="ttname"><a href="classmodAlphaCipher.html#a3801c25e18c3cc1f70d84b725d79ff95">modAlphaCipher::alphaNum</a></div><div class="ttdeci">std::map&lt; wchar_t, int &gt; alphaNum</div><div class="ttdoc">Соответствие букв их индексам.</div><div class="ttdef"><b>Definition</b> <a href="modAlphaCipher_8h_source.html#l00020">modAlphaCipher.h:20</a></div></div>
+<div class="ttc" id="aclassmodAlphaCipher_html_a4f0a86c20f5d836f66cb1e640d875e6b"><div class="ttname"><a href="classmodAlphaCipher.html#a4f0a86c20f5d836f66cb1e640d875e6b">modAlphaCipher::modAlphaCipher</a></div><div class="ttdeci">modAlphaCipher()=delete</div><div class="ttdoc">Создание объекта без ключа запрещено.</div></div>
+<div class="ttc" id="aclassmodAlphaCipher_html_a5edc499881373a275a3cd14f0cab6c19"><div class="ttname"><a href="classmodAlphaCipher.html#a5edc499881373a275a3cd14f0cab6c19">modAlphaCipher::encrypt</a></div><div class="ttdeci">std::wstring encrypt(const std::wstring &amp;open_text)</div><div class="ttdoc">Зашифровывание открытого текста.</div><div class="ttdef"><b>Definition</b> <a href="modAlphaCipher_8cpp_source.html#l00046">modAlphaCipher.cpp:46</a></div></div>
+<div class="ttc" id="aclassmodAlphaCipher_html_a67de093db93e0dab43381326d4da1835"><div class="ttname"><a href="classmodAlphaCipher.html#a67de093db93e0dab43381326d4da1835">modAlphaCipher::getValidCipherText</a></div><div class="ttdeci">std::wstring getValidCipherText(const std::wstring &amp;s)</div><div class="ttdoc">Проверка шифртекста.</div><div class="ttdef"><b>Definition</b> <a href="modAlphaCipher_8cpp_source.html#l00040">modAlphaCipher.cpp:40</a></div></div>
+<div class="ttc" id="aclassmodAlphaCipher_html_a8e2be98736fee4107c92f5a8fcba4d1d"><div class="ttname"><a href="classmodAlphaCipher.html#a8e2be98736fee4107c92f5a8fcba4d1d">modAlphaCipher::getValidOpenText</a></div><div class="ttdeci">std::wstring getValidOpenText(const std::wstring &amp;s)</div><div class="ttdoc">Подготовка открытого текста.</div><div class="ttdef"><b>Definition</b> <a href="modAlphaCipher_8cpp_source.html#l00031">modAlphaCipher.cpp:31</a></div></div>
+<div class="ttc" id="aclassmodAlphaCipher_html_a941eab79d9ec1a8de4e1f9cf2a80ff35"><div class="ttname"><a href="classmodAlphaCipher.html#a941eab79d9ec1a8de4e1f9cf2a80ff35">modAlphaCipher::decrypt</a></div><div class="ttdeci">std::wstring decrypt(const std::wstring &amp;cipher_text)</div><div class="ttdoc">Расшифровывание шифртекста.</div><div class="ttdef"><b>Definition</b> <a href="modAlphaCipher_8cpp_source.html#l00052">modAlphaCipher.cpp:52</a></div></div>
+<div class="ttc" id="aclassmodAlphaCipher_html_aaddfb3bc0a3806b17e94c56fea5bad87"><div class="ttname"><a href="classmodAlphaCipher.html#aaddfb3bc0a3806b17e94c56fea5bad87">modAlphaCipher::key</a></div><div class="ttdeci">std::vector&lt; int &gt; key</div><div class="ttdoc">Числовое представление ключа.</div><div class="ttdef"><b>Definition</b> <a href="modAlphaCipher_8h_source.html#l00021">modAlphaCipher.h:21</a></div></div>
+<div class="ttc" id="aclassmodAlphaCipher_html_ab7e0c7d3c87f4c8b7435d84f31c6cb62"><div class="ttname"><a href="classmodAlphaCipher.html#ab7e0c7d3c87f4c8b7435d84f31c6cb62">modAlphaCipher::numAlpha</a></div><div class="ttdeci">std::wstring numAlpha</div><div class="ttdoc">Русский алфавит.</div><div class="ttdef"><b>Definition</b> <a href="modAlphaCipher_8h_source.html#l00018">modAlphaCipher.h:18</a></div></div>
+<div class="ttc" id="amodAlphaCipher_8cpp_html_aef8ea3bec6094068d79a2bf234fa8090"><div class="ttname"><a href="modAlphaCipher_8cpp.html#aef8ea3bec6094068d79a2bf234fa8090">upper</a></div><div class="ttdeci">static wchar_t upper(wchar_t c)</div><div class="ttdoc">Перевод русской буквы в верхний регистр.</div><div class="ttdef"><b>Definition</b> <a href="modAlphaCipher_8cpp_source.html#l00010">modAlphaCipher.cpp:10</a></div></div>
+<div class="ttc" id="amodAlphaCipher_8h_html"><div class="ttname"><a href="modAlphaCipher_8h.html">modAlphaCipher.h</a></div><div class="ttdoc">Объявление класса шифрования методом Гронсфельда.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Шифр маршрутной перестановки: Класс RouteCipher</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Шифр маршрутной перестановки<span id="projectnumber">&#160;4.0</span>
+   </div>
+   <div id="projectbrief">Фролов А. П., 25ПИ1 — ТиМП, лабораторная работа №4</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Открытые члены</a> &#124;
+<a href="#pri-attribs">Закрытые данные</a> &#124;
+<a href="classRouteCipher-members.html">Полный список членов класса</a>  </div>
+  <div class="headertitle"><div class="title">Класс RouteCipher</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Шифратор методом табличной маршрутной перестановки.  
+ <a href="classRouteCipher.html#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="RouteCipher_8h_source.html">RouteCipher.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a8ac57390bf6b41cc981ec921ab9e8aae" id="r_a8ac57390bf6b41cc981ec921ab9e8aae"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRouteCipher.html#a8ac57390bf6b41cc981ec921ab9e8aae">RouteCipher</a> (int key)</td></tr>
+<tr class="memdesc:a8ac57390bf6b41cc981ec921ab9e8aae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создание шифратора с заданным числом столбцов.  <br /></td></tr>
+<tr class="separator:a8ac57390bf6b41cc981ec921ab9e8aae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ababf46a53a39ce2a2c8e65ebd2b9e7c7" id="r_ababf46a53a39ce2a2c8e65ebd2b9e7c7"><td class="memItemLeft" align="right" valign="top">std::wstring&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRouteCipher.html#ababf46a53a39ce2a2c8e65ebd2b9e7c7">encrypt</a> (const std::wstring &amp;text)</td></tr>
+<tr class="memdesc:ababf46a53a39ce2a2c8e65ebd2b9e7c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Зашифровывание методом маршрутной перестановки.  <br /></td></tr>
+<tr class="separator:ababf46a53a39ce2a2c8e65ebd2b9e7c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2cd9dc5fbbeb1a6c76d53f4551f47181" id="r_a2cd9dc5fbbeb1a6c76d53f4551f47181"><td class="memItemLeft" align="right" valign="top">std::wstring&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRouteCipher.html#a2cd9dc5fbbeb1a6c76d53f4551f47181">decrypt</a> (const std::wstring &amp;cipher_text)</td></tr>
+<tr class="memdesc:a2cd9dc5fbbeb1a6c76d53f4551f47181"><td class="mdescLeft">&#160;</td><td class="mdescRight">Восстановление исходного порядка символов.  <br /></td></tr>
+<tr class="separator:a2cd9dc5fbbeb1a6c76d53f4551f47181"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:afc1678960d34eb3d1c7a708226cb4487" id="r_afc1678960d34eb3d1c7a708226cb4487"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRouteCipher.html#afc1678960d34eb3d1c7a708226cb4487">cols</a></td></tr>
+<tr class="memdesc:afc1678960d34eb3d1c7a708226cb4487"><td class="mdescLeft">&#160;</td><td class="mdescRight">Количество столбцов таблицы (ключ).  <br /></td></tr>
+<tr class="separator:afc1678960d34eb3d1c7a708226cb4487"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Шифратор методом табличной маршрутной перестановки. </p>
+<p>Текст записывается по строкам слева направо, сверху вниз. Считывание производится по столбцам справа налево, сверху вниз. Пустые ячейки последней строки пропускаются. Символы сохраняются без изменений. </p><dl class="section warning"><dt>Предупреждения</dt><dd>Учебный шифр не предназначен для защиты реальных данных. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="RouteCipher_8h_source.html">RouteCipher.h</a> строка <a class="el" href="RouteCipher_8h_source.html#l00015">15</a></p>
+</div><h2 class="groupheader">Конструктор(ы)</h2>
+<a id="a8ac57390bf6b41cc981ec921ab9e8aae" name="a8ac57390bf6b41cc981ec921ab9e8aae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ac57390bf6b41cc981ec921ab9e8aae">&#9670;&#160;</a></span>RouteCipher()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">RouteCipher::RouteCipher </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>key</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Создание шифратора с заданным числом столбцов. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">key</td><td>Положительное число столбцов. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classcipher__error.html" title="Ошибка входных данных шифратора.">cipher_error</a></td><td>Если ключ меньше единицы. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="RouteCipher_8cpp_source.html">RouteCipher.cpp</a> строка <a class="el" href="RouteCipher_8cpp_source.html#l00006">6</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="RouteCipher_8h_source.html#l00017">cols</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Методы</h2>
+<a id="a2cd9dc5fbbeb1a6c76d53f4551f47181" name="a2cd9dc5fbbeb1a6c76d53f4551f47181"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cd9dc5fbbeb1a6c76d53f4551f47181">&#9670;&#160;</a></span>decrypt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::wstring RouteCipher::decrypt </td>
+          <td>(</td>
+          <td class="paramtype">const std::wstring &amp;&#160;</td>
+          <td class="paramname"><em>cipher_text</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Восстановление исходного порядка символов. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">cipher_text</td><td>Непустой шифртекст. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Расшифрованная строка той же длины. </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classcipher__error.html" title="Ошибка входных данных шифратора.">cipher_error</a></td><td>Если шифртекст пуст. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="RouteCipher_8cpp_source.html">RouteCipher.cpp</a> строка <a class="el" href="RouteCipher_8cpp_source.html#l00024">24</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="RouteCipher_8h_source.html#l00017">cols</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00035">main()</a>.</p>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="classRouteCipher_a2cd9dc5fbbeb1a6c76d53f4551f47181_icgraph.png" border="0" usemap="#aclassRouteCipher_a2cd9dc5fbbeb1a6c76d53f4551f47181_icgraph" alt=""/></div>
+<map name="aclassRouteCipher_a2cd9dc5fbbeb1a6c76d53f4551f47181_icgraph" id="aclassRouteCipher_a2cd9dc5fbbeb1a6c76d53f4551f47181_icgraph">
+<area shape="rect" title="Восстановление исходного порядка символов." alt="" coords="108,5,267,31"/>
+<area shape="rect" href="main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Запрашивает ключ, затем повторяет выбор операции до ввода 0 или конца потока." alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="ababf46a53a39ce2a2c8e65ebd2b9e7c7" name="ababf46a53a39ce2a2c8e65ebd2b9e7c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ababf46a53a39ce2a2c8e65ebd2b9e7c7">&#9670;&#160;</a></span>encrypt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::wstring RouteCipher::encrypt </td>
+          <td>(</td>
+          <td class="paramtype">const std::wstring &amp;&#160;</td>
+          <td class="paramname"><em>text</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Зашифровывание методом маршрутной перестановки. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">text</td><td>Непустой открытый текст. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Шифртекст той же длины. </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classcipher__error.html" title="Ошибка входных данных шифратора.">cipher_error</a></td><td>Если открытый текст пуст. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="RouteCipher_8cpp_source.html">RouteCipher.cpp</a> строка <a class="el" href="RouteCipher_8cpp_source.html#l00010">10</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="RouteCipher_8h_source.html#l00017">cols</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00035">main()</a>.</p>
+<div class="dynheader">
+Граф вызова функции:</div>
+<div class="dyncontent">
+<div class="center"><img src="classRouteCipher_ababf46a53a39ce2a2c8e65ebd2b9e7c7_icgraph.png" border="0" usemap="#aclassRouteCipher_ababf46a53a39ce2a2c8e65ebd2b9e7c7_icgraph" alt=""/></div>
+<map name="aclassRouteCipher_ababf46a53a39ce2a2c8e65ebd2b9e7c7_icgraph" id="aclassRouteCipher_ababf46a53a39ce2a2c8e65ebd2b9e7c7_icgraph">
+<area shape="rect" title="Зашифровывание методом маршрутной перестановки." alt="" coords="108,5,267,31"/>
+<area shape="rect" href="main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Запрашивает ключ, затем повторяет выбор операции до ввода 0 или конца потока." alt="" coords="5,5,60,31"/>
+<area shape="poly" title=" " alt="" coords="94,21,60,21,60,15,94,15"/>
+</map>
+</div>
+
+</div>
+</div>
+<h2 class="groupheader">Данные класса</h2>
+<a id="afc1678960d34eb3d1c7a708226cb4487" name="afc1678960d34eb3d1c7a708226cb4487"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc1678960d34eb3d1c7a708226cb4487">&#9670;&#160;</a></span>cols</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int RouteCipher::cols</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Количество столбцов таблицы (ключ). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="RouteCipher_8h_source.html">RouteCipher.h</a> строка <a class="el" href="RouteCipher_8h_source.html#l00017">17</a></p>
+
+<p class="reference">Используется в <a class="el" href="RouteCipher_8cpp_source.html#l00024">decrypt()</a>, <a class="el" href="RouteCipher_8cpp_source.html#l00010">encrypt()</a> и <a class="el" href="RouteCipher_8cpp_source.html#l00006">RouteCipher()</a>.</p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li><a class="el" href="RouteCipher_8h_source.html">RouteCipher.h</a></li>
+<li><a class="el" href="RouteCipher_8cpp_source.html">RouteCipher.cpp</a></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

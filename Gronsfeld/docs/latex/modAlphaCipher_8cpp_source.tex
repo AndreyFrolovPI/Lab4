@@ -1,0 +1,66 @@
+\doxysection{mod\+Alpha\+Cipher.\+cpp}
+\hypertarget{modAlphaCipher_8cpp_source}{}\label{modAlphaCipher_8cpp_source}\mbox{\hyperlink{modAlphaCipher_8cpp}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{modAlphaCipher_8h}{modAlphaCipher.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00010}\mbox{\hyperlink{modAlphaCipher_8cpp_aef8ea3bec6094068d79a2bf234fa8090}{00010}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{wchar\_t}\ \mbox{\hyperlink{modAlphaCipher_8cpp_aef8ea3bec6094068d79a2bf234fa8090}{upper}}(\textcolor{keywordtype}{wchar\_t}\ c)\ \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00011}00011\ \ \ \ \ \textcolor{keywordflow}{if}\ (c\ >=\ L\textcolor{stringliteral}{'а'}\ \&\&\ c\ <=\ L\textcolor{stringliteral}{'я'})\ \textcolor{keywordflow}{return}\ c\ -\/\ L\textcolor{stringliteral}{'а'}\ +\ L\textcolor{stringliteral}{'А'};}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00012}00012\ \ \ \ \ \textcolor{keywordflow}{return}\ c\ ==\ L\textcolor{stringliteral}{'ё'}\ ?\ L\textcolor{stringliteral}{'Ё'}\ :\ c;}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00013}00013\ \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00014}\mbox{\hyperlink{classmodAlphaCipher_a314fca132f4e74faca280b7c1fad7cb5}{00014}}\ \mbox{\hyperlink{classmodAlphaCipher_a4f0a86c20f5d836f66cb1e640d875e6b}{modAlphaCipher::modAlphaCipher}}(\textcolor{keyword}{const}\ std::wstring\&\ skey)\ \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00015}00015\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ i\ =\ 0;\ i\ <\ \mbox{\hyperlink{classmodAlphaCipher_ab7e0c7d3c87f4c8b7435d84f31c6cb62}{numAlpha}}.size();\ i++)}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00016}00016\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classmodAlphaCipher_a3801c25e18c3cc1f70d84b725d79ff95}{alphaNum}}[\mbox{\hyperlink{classmodAlphaCipher_ab7e0c7d3c87f4c8b7435d84f31c6cb62}{numAlpha}}[i]]\ =\ i;}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00017}00017\ \ \ \ \ \mbox{\hyperlink{classmodAlphaCipher_aaddfb3bc0a3806b17e94c56fea5bad87}{key}}\ =\ \mbox{\hyperlink{classmodAlphaCipher_a12ace58352c18bac7a7b61f312a4c8d6}{convert}}(\mbox{\hyperlink{classmodAlphaCipher_a36544c603bcd87edcc33df0c8fa26c9f}{getValidKey}}(skey));}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00018}00018\ \ \ \ \ \textcolor{comment}{//\ ЛР3:\ больше\ половины\ нулевых\ сдвигов\ —\ слабый\ ключ.}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00019}00019\ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{size\_t}\textcolor{keyword}{>}(std::count(\mbox{\hyperlink{classmodAlphaCipher_aaddfb3bc0a3806b17e94c56fea5bad87}{key}}.begin(),\ \mbox{\hyperlink{classmodAlphaCipher_aaddfb3bc0a3806b17e94c56fea5bad87}{key}}.end(),\ 0))\ >\ \mbox{\hyperlink{classmodAlphaCipher_aaddfb3bc0a3806b17e94c56fea5bad87}{key}}.size()\ /\ 2)}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00020}00020\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Weak\ key"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00021}00021\ \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00022}\mbox{\hyperlink{classmodAlphaCipher_a36544c603bcd87edcc33df0c8fa26c9f}{00022}}\ std::wstring\ \mbox{\hyperlink{classmodAlphaCipher_a36544c603bcd87edcc33df0c8fa26c9f}{modAlphaCipher::getValidKey}}(\textcolor{keyword}{const}\ std::wstring\&\ s)\ \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00023}00023\ \ \ \ \ \textcolor{keywordflow}{if}\ (s.empty())\ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Empty\ key"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00024}00024\ \ \ \ \ std::wstring\ tmp(s);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00025}00025\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ c\ :\ tmp)\ \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00026}00026\ \ \ \ \ \ \ \ \ c\ =\ \mbox{\hyperlink{modAlphaCipher_8cpp_aef8ea3bec6094068d79a2bf234fa8090}{upper}}(c);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00027}00027\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{classmodAlphaCipher_a3801c25e18c3cc1f70d84b725d79ff95}{alphaNum}}.count(c))\ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Invalid\ key"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00028}00028\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00029}00029\ \ \ \ \ \textcolor{keywordflow}{return}\ tmp;}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00030}00030\ \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00031}\mbox{\hyperlink{classmodAlphaCipher_a8e2be98736fee4107c92f5a8fcba4d1d}{00031}}\ std::wstring\ \mbox{\hyperlink{classmodAlphaCipher_a8e2be98736fee4107c92f5a8fcba4d1d}{modAlphaCipher::getValidOpenText}}(\textcolor{keyword}{const}\ std::wstring\&\ s)\ \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00032}00032\ \ \ \ \ std::wstring\ tmp;}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00033}00033\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ c\ :\ s)\ \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00034}00034\ \ \ \ \ \ \ \ \ c\ =\ \mbox{\hyperlink{modAlphaCipher_8cpp_aef8ea3bec6094068d79a2bf234fa8090}{upper}}(c);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00035}00035\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classmodAlphaCipher_a3801c25e18c3cc1f70d84b725d79ff95}{alphaNum}}.count(c))\ tmp\ +=\ c;}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00036}00036\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00037}00037\ \ \ \ \ \textcolor{keywordflow}{if}\ (tmp.empty())\ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Empty\ open\ text"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00038}00038\ \ \ \ \ \textcolor{keywordflow}{return}\ tmp;}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00039}00039\ \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00040}\mbox{\hyperlink{classmodAlphaCipher_a67de093db93e0dab43381326d4da1835}{00040}}\ std::wstring\ \mbox{\hyperlink{classmodAlphaCipher_a67de093db93e0dab43381326d4da1835}{modAlphaCipher::getValidCipherText}}(\textcolor{keyword}{const}\ std::wstring\&\ s)\ \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00041}00041\ \ \ \ \ \textcolor{keywordflow}{if}\ (s.empty())\ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Empty\ cipher\ text"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00042}00042\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ c\ :\ s)}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00043}00043\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{classmodAlphaCipher_a3801c25e18c3cc1f70d84b725d79ff95}{alphaNum}}.count(c))\ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Invalid\ cipher\ text"{}});}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00044}00044\ \ \ \ \ \textcolor{keywordflow}{return}\ s;}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00045}00045\ \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00046}\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{00046}}\ std::wstring\ \mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{modAlphaCipher::encrypt}}(\textcolor{keyword}{const}\ std::wstring\&\ open\_text)\ \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00047}00047\ \ \ \ \ \textcolor{keyword}{auto}\ work\ =\ \mbox{\hyperlink{classmodAlphaCipher_a12ace58352c18bac7a7b61f312a4c8d6}{convert}}(\mbox{\hyperlink{classmodAlphaCipher_a8e2be98736fee4107c92f5a8fcba4d1d}{getValidOpenText}}(open\_text));}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00048}00048\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ i\ =\ 0;\ i\ <\ work.size();\ i++)}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00049}00049\ \ \ \ \ \ \ \ \ work[i]\ =\ (work[i]\ +\ \mbox{\hyperlink{classmodAlphaCipher_aaddfb3bc0a3806b17e94c56fea5bad87}{key}}[i\ \%\ \mbox{\hyperlink{classmodAlphaCipher_aaddfb3bc0a3806b17e94c56fea5bad87}{key}}.size()])\ \%\ \mbox{\hyperlink{classmodAlphaCipher_ab7e0c7d3c87f4c8b7435d84f31c6cb62}{numAlpha}}.size();}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00050}00050\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classmodAlphaCipher_a12ace58352c18bac7a7b61f312a4c8d6}{convert}}(work);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00051}00051\ \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00052}\mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{00052}}\ std::wstring\ \mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{modAlphaCipher::decrypt}}(\textcolor{keyword}{const}\ std::wstring\&\ cipher\_text)\ \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00053}00053\ \ \ \ \ \textcolor{keyword}{auto}\ work\ =\ \mbox{\hyperlink{classmodAlphaCipher_a12ace58352c18bac7a7b61f312a4c8d6}{convert}}(\mbox{\hyperlink{classmodAlphaCipher_a67de093db93e0dab43381326d4da1835}{getValidCipherText}}(cipher\_text));}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00054}00054\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ i\ =\ 0;\ i\ <\ work.size();\ i++)}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00055}00055\ \ \ \ \ \ \ \ \ work[i]\ =\ (work[i]\ +\ \mbox{\hyperlink{classmodAlphaCipher_ab7e0c7d3c87f4c8b7435d84f31c6cb62}{numAlpha}}.size()\ -\/\ \mbox{\hyperlink{classmodAlphaCipher_aaddfb3bc0a3806b17e94c56fea5bad87}{key}}[i\ \%\ \mbox{\hyperlink{classmodAlphaCipher_aaddfb3bc0a3806b17e94c56fea5bad87}{key}}.size()])\ \%\ \mbox{\hyperlink{classmodAlphaCipher_ab7e0c7d3c87f4c8b7435d84f31c6cb62}{numAlpha}}.size();}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00056}00056\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classmodAlphaCipher_a12ace58352c18bac7a7b61f312a4c8d6}{convert}}(work);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00057}00057\ \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00058}\mbox{\hyperlink{classmodAlphaCipher_a12ace58352c18bac7a7b61f312a4c8d6}{00058}}\ std::vector<int>\ \mbox{\hyperlink{classmodAlphaCipher_a12ace58352c18bac7a7b61f312a4c8d6}{modAlphaCipher::convert}}(\textcolor{keyword}{const}\ std::wstring\&\ s)\ \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00059}00059\ \ \ \ \ std::vector<int>\ result;}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00060}00060\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ c\ :\ s)\ result.push\_back(\mbox{\hyperlink{classmodAlphaCipher_a3801c25e18c3cc1f70d84b725d79ff95}{alphaNum}}.at(c));}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00061}00061\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00062}00062\ \}}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00063}\mbox{\hyperlink{classmodAlphaCipher_ac86303da1bf6467d3afd928a0e781f97}{00063}}\ std::wstring\ \mbox{\hyperlink{classmodAlphaCipher_a12ace58352c18bac7a7b61f312a4c8d6}{modAlphaCipher::convert}}(\textcolor{keyword}{const}\ std::vector<int>\&\ v)\ \{}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00064}00064\ \ \ \ \ std::wstring\ result;}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00065}00065\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ i\ :\ v)\ result.push\_back(\mbox{\hyperlink{classmodAlphaCipher_ab7e0c7d3c87f4c8b7435d84f31c6cb62}{numAlpha}}[i]);}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00066}00066\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{modAlphaCipher_8cpp_source_l00067}00067\ \}}
+
+\end{DoxyCode}

@@ -1,0 +1,9 @@
+<map id="main" name="main">
+<area shape="rect" id="Node000001" title="Запрашивает ключ, затем повторяет выбор операции до ввода 0 или конца потока." alt="" coords="5,55,60,80"/>
+<area shape="rect" id="Node000002" href="$classRouteCipher.html#a2cd9dc5fbbeb1a6c76d53f4551f47181" title="Восстановление исходного порядка символов." alt="" coords="108,5,267,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,56,107,39,130,32,132,37,109,45,61,61"/>
+<area shape="rect" id="Node000003" href="$classRouteCipher.html#ababf46a53a39ce2a2c8e65ebd2b9e7c7" title="Зашифровывание методом маршрутной перестановки." alt="" coords="108,55,267,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="60,65,94,65,94,70,60,70"/>
+<area shape="rect" id="Node000004" href="$main_8cpp.html#ac9350fb02900c218f2ed6a521ac75f00" title="Считывает из строки одно целое число." alt="" coords="153,104,221,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="61,73,141,99,139,104,59,78"/>
+</map>

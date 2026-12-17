@@ -1,0 +1,184 @@
+\doxysection{Класс Route\+Cipher}
+\hypertarget{classRouteCipher}{}\label{classRouteCipher}\index{RouteCipher@{RouteCipher}}
+
+
+Шифратор методом табличной маршрутной перестановки.  
+
+
+
+
+{\ttfamily \#include $<$Route\+Cipher.\+h$>$}
+
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classRouteCipher_a8ac57390bf6b41cc981ec921ab9e8aae}{Route\+Cipher}} (int key)
+\begin{DoxyCompactList}\small\item\em Создание шифратора с заданным числом столбцов. \end{DoxyCompactList}\item 
+std\+::wstring \mbox{\hyperlink{classRouteCipher_ababf46a53a39ce2a2c8e65ebd2b9e7c7}{encrypt}} (const std\+::wstring \&text)
+\begin{DoxyCompactList}\small\item\em Зашифровывание методом маршрутной перестановки. \end{DoxyCompactList}\item 
+std\+::wstring \mbox{\hyperlink{classRouteCipher_a2cd9dc5fbbeb1a6c76d53f4551f47181}{decrypt}} (const std\+::wstring \&cipher\+\_\+text)
+\begin{DoxyCompactList}\small\item\em Восстановление исходного порядка символов. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые данные}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classRouteCipher_afc1678960d34eb3d1c7a708226cb4487}{cols}}
+\begin{DoxyCompactList}\small\item\em Количество столбцов таблицы (ключ). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Шифратор методом табличной маршрутной перестановки. 
+
+Текст записывается по строкам слева направо, сверху вниз. Считывание производится по столбцам справа налево, сверху вниз. Пустые ячейки последней строки пропускаются. Символы сохраняются без изменений. \begin{DoxyWarning}{Предупреждения}
+Учебный шифр не предназначен для защиты реальных данных. 
+\end{DoxyWarning}
+
+
+См. определение в файле \mbox{\hyperlink{RouteCipher_8h_source}{Route\+Cipher.\+h}} строка \mbox{\hyperlink{RouteCipher_8h_source_l00015}{15}}
+
+
+
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{classRouteCipher_a8ac57390bf6b41cc981ec921ab9e8aae}\label{classRouteCipher_a8ac57390bf6b41cc981ec921ab9e8aae} 
+\index{RouteCipher@{RouteCipher}!RouteCipher@{RouteCipher}}
+\index{RouteCipher@{RouteCipher}!RouteCipher@{RouteCipher}}
+\doxysubsubsection{\texorpdfstring{RouteCipher()}{RouteCipher()}}
+{\footnotesize\ttfamily Route\+Cipher\+::\+Route\+Cipher (\begin{DoxyParamCaption}\item[{int}]{key }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Создание шифратора с заданным числом столбцов. 
+
+
+\begin{DoxyParams}[1]{Аргументы}
+\mbox{\texttt{ in}}  & {\em key} & Положительное число столбцов. \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если ключ меньше единицы. \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{RouteCipher_8cpp_source}{Route\+Cipher.\+cpp}} строка \mbox{\hyperlink{RouteCipher_8cpp_source_l00006}{6}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{RouteCipher_8h_source_l00017}{cols}}.
+
+
+
+\doxysubsection{Методы}
+\Hypertarget{classRouteCipher_a2cd9dc5fbbeb1a6c76d53f4551f47181}\label{classRouteCipher_a2cd9dc5fbbeb1a6c76d53f4551f47181} 
+\index{RouteCipher@{RouteCipher}!decrypt@{decrypt}}
+\index{decrypt@{decrypt}!RouteCipher@{RouteCipher}}
+\doxysubsubsection{\texorpdfstring{decrypt()}{decrypt()}}
+{\footnotesize\ttfamily std\+::wstring Route\+Cipher\+::decrypt (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{cipher\+\_\+text }\end{DoxyParamCaption})}
+
+
+
+Восстановление исходного порядка символов. 
+
+
+\begin{DoxyParams}[1]{Аргументы}
+\mbox{\texttt{ in}}  & {\em cipher\+\_\+text} & Непустой шифртекст. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Расшифрованная строка той же длины. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если шифртекст пуст. \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{RouteCipher_8cpp_source}{Route\+Cipher.\+cpp}} строка \mbox{\hyperlink{RouteCipher_8cpp_source_l00024}{24}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{RouteCipher_8h_source_l00017}{cols}}.
+
+
+
+Используется в \mbox{\hyperlink{main_8cpp_source_l00035}{main()}}.
+
+Граф вызова функции\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=276pt]{classRouteCipher_a2cd9dc5fbbeb1a6c76d53f4551f47181_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{classRouteCipher_ababf46a53a39ce2a2c8e65ebd2b9e7c7}\label{classRouteCipher_ababf46a53a39ce2a2c8e65ebd2b9e7c7} 
+\index{RouteCipher@{RouteCipher}!encrypt@{encrypt}}
+\index{encrypt@{encrypt}!RouteCipher@{RouteCipher}}
+\doxysubsubsection{\texorpdfstring{encrypt()}{encrypt()}}
+{\footnotesize\ttfamily std\+::wstring Route\+Cipher\+::encrypt (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{text }\end{DoxyParamCaption})}
+
+
+
+Зашифровывание методом маршрутной перестановки. 
+
+
+\begin{DoxyParams}[1]{Аргументы}
+\mbox{\texttt{ in}}  & {\em text} & Непустой открытый текст. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Шифртекст той же длины. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если открытый текст пуст. \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{RouteCipher_8cpp_source}{Route\+Cipher.\+cpp}} строка \mbox{\hyperlink{RouteCipher_8cpp_source_l00010}{10}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{RouteCipher_8h_source_l00017}{cols}}.
+
+
+
+Используется в \mbox{\hyperlink{main_8cpp_source_l00035}{main()}}.
+
+Граф вызова функции\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=276pt]{classRouteCipher_ababf46a53a39ce2a2c8e65ebd2b9e7c7_icgraph}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Данные класса}
+\Hypertarget{classRouteCipher_afc1678960d34eb3d1c7a708226cb4487}\label{classRouteCipher_afc1678960d34eb3d1c7a708226cb4487} 
+\index{RouteCipher@{RouteCipher}!cols@{cols}}
+\index{cols@{cols}!RouteCipher@{RouteCipher}}
+\doxysubsubsection{\texorpdfstring{cols}{cols}}
+{\footnotesize\ttfamily int Route\+Cipher\+::cols\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Количество столбцов таблицы (ключ). 
+
+
+
+См. определение в файле \mbox{\hyperlink{RouteCipher_8h_source}{Route\+Cipher.\+h}} строка \mbox{\hyperlink{RouteCipher_8h_source_l00017}{17}}
+
+
+
+Используется в \mbox{\hyperlink{RouteCipher_8cpp_source_l00024}{decrypt()}}, \mbox{\hyperlink{RouteCipher_8cpp_source_l00010}{encrypt()}} и \mbox{\hyperlink{RouteCipher_8cpp_source_l00006}{Route\+Cipher()}}.
+
+
+
+Объявления и описания членов классов находятся в файлах\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{RouteCipher_8h}{Route\+Cipher.\+h}}\item 
+\mbox{\hyperlink{RouteCipher_8cpp}{Route\+Cipher.\+cpp}}\end{DoxyCompactItemize}

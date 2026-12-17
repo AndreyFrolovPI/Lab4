@@ -1,0 +1,106 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Шифр маршрутной перестановки: Исходный файл RouteCipher.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Шифр маршрутной перестановки<span id="projectnumber">&#160;4.0</span>
+   </div>
+   <div id="projectbrief">Фролов А. П., 25ПИ1 — ТиМП, лабораторная работа №4</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">RouteCipher.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="RouteCipher_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;<a class="code" href="cipher__error_8h.html">cipher_error.h</a>&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="foldopen" id="foldopen00015" data-start="{" data-end="};">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="classRouteCipher.html">   15</a></span><span class="keyword">class </span><a class="code hl_class" href="classRouteCipher.html">RouteCipher</a> {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="classRouteCipher.html#afc1678960d34eb3d1c7a708226cb4487">   17</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="classRouteCipher.html#afc1678960d34eb3d1c7a708226cb4487">cols</a>; </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keyword">explicit</span> <a class="code hl_class" href="classRouteCipher.html">RouteCipher</a>(<span class="keywordtype">int</span> key);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    std::wstring <a class="code hl_function" href="classRouteCipher.html#ababf46a53a39ce2a2c8e65ebd2b9e7c7">encrypt</a>(<span class="keyword">const</span> std::wstring&amp; text);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    std::wstring <a class="code hl_function" href="classRouteCipher.html#a2cd9dc5fbbeb1a6c76d53f4551f47181">decrypt</a>(<span class="keyword">const</span> std::wstring&amp; cipher_text);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>};</div>
+</div>
+<div class="ttc" id="acipher__error_8h_html"><div class="ttname"><a href="cipher__error_8h.html">cipher_error.h</a></div><div class="ttdoc">Исключение для ошибок шифрования.</div></div>
+<div class="ttc" id="aclassRouteCipher_html"><div class="ttname"><a href="classRouteCipher.html">RouteCipher</a></div><div class="ttdoc">Шифратор методом табличной маршрутной перестановки.</div><div class="ttdef"><b>Definition</b> <a href="RouteCipher_8h_source.html#l00015">RouteCipher.h:15</a></div></div>
+<div class="ttc" id="aclassRouteCipher_html_a2cd9dc5fbbeb1a6c76d53f4551f47181"><div class="ttname"><a href="classRouteCipher.html#a2cd9dc5fbbeb1a6c76d53f4551f47181">RouteCipher::decrypt</a></div><div class="ttdeci">std::wstring decrypt(const std::wstring &amp;cipher_text)</div><div class="ttdoc">Восстановление исходного порядка символов.</div><div class="ttdef"><b>Definition</b> <a href="RouteCipher_8cpp_source.html#l00024">RouteCipher.cpp:24</a></div></div>
+<div class="ttc" id="aclassRouteCipher_html_ababf46a53a39ce2a2c8e65ebd2b9e7c7"><div class="ttname"><a href="classRouteCipher.html#ababf46a53a39ce2a2c8e65ebd2b9e7c7">RouteCipher::encrypt</a></div><div class="ttdeci">std::wstring encrypt(const std::wstring &amp;text)</div><div class="ttdoc">Зашифровывание методом маршрутной перестановки.</div><div class="ttdef"><b>Definition</b> <a href="RouteCipher_8cpp_source.html#l00010">RouteCipher.cpp:10</a></div></div>
+<div class="ttc" id="aclassRouteCipher_html_afc1678960d34eb3d1c7a708226cb4487"><div class="ttname"><a href="classRouteCipher.html#afc1678960d34eb3d1c7a708226cb4487">RouteCipher::cols</a></div><div class="ttdeci">int cols</div><div class="ttdoc">Количество столбцов таблицы (ключ).</div><div class="ttdef"><b>Definition</b> <a href="RouteCipher_8h_source.html#l00017">RouteCipher.h:17</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

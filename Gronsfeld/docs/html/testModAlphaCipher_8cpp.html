@@ -1,0 +1,176 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Шифр Гронсфельда: Файл testModAlphaCipher.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Шифр Гронсфельда<span id="projectnumber">&#160;4.0</span>
+   </div>
+   <div id="projectbrief">Фролов А. П., 25ПИ1 — ТиМП, лабораторная работа №4</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Классы</a> &#124;
+<a href="#func-members">Функции</a>  </div>
+  <div class="headertitle"><div class="title">Файл testModAlphaCipher.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Модульные тесты шифратора <a class="el" href="classmodAlphaCipher.html" title="Шифратор русскоязычных сообщений.">modAlphaCipher</a>.  
+<a href="#details">Подробнее...</a></p>
+<div class="textblock"><code>#include &lt;UnitTest++/UnitTest++.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="modAlphaCipher_8h_source.html">modAlphaCipher.h</a>&quot;</code><br />
+<code>#include &lt;codecvt&gt;</code><br />
+<code>#include &lt;locale&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Граф включаемых заголовочных файлов для testModAlphaCipher.cpp:</div>
+<div class="dyncontent">
+<div class="center"><img src="testModAlphaCipher_8cpp__incl.png" border="0" usemap="#atestModAlphaCipher_8cpp" alt=""/></div>
+<map name="atestModAlphaCipher_8cpp" id="atestModAlphaCipher_8cpp">
+<area shape="rect" title="Модульные тесты шифратора modAlphaCipher." alt="" coords="264,5,444,31"/>
+<area shape="rect" title=" " alt="" coords="5,79,193,104"/>
+<area shape="poly" title=" " alt="" coords="314,33,154,78,153,72,312,28"/>
+<area shape="rect" href="modAlphaCipher_8h.html" title="Объявление класса шифрования методом Гронсфельда." alt="" coords="218,79,359,104"/>
+<area shape="poly" title=" " alt="" coords="345,33,310,70,307,67,341,29"/>
+<area shape="rect" title=" " alt="" coords="384,79,457,104"/>
+<area shape="poly" title=" " alt="" coords="367,29,402,67,399,70,363,33"/>
+<area shape="rect" title=" " alt="" coords="482,79,543,104"/>
+<area shape="poly" title=" " alt="" coords="381,28,475,71,473,75,378,33"/>
+<area shape="rect" href="cipher__error_8h.html" title="Исключение для ошибок шифрования." alt="" coords="123,152,233,177"/>
+<area shape="poly" title=" " alt="" coords="272,106,209,147,206,142,269,102"/>
+<area shape="rect" title=" " alt="" coords="257,152,320,177"/>
+<area shape="poly" title=" " alt="" coords="291,104,291,138,286,138,286,104"/>
+<area shape="rect" title=" " alt="" coords="345,152,395,177"/>
+<area shape="poly" title=" " alt="" coords="303,102,348,141,345,145,300,106"/>
+<area shape="rect" title=" " alt="" coords="87,225,173,251"/>
+<area shape="poly" title=" " alt="" coords="172,179,148,216,143,213,168,176"/>
+<area shape="rect" title=" " alt="" coords="198,225,257,251"/>
+<area shape="poly" title=" " alt="" coords="188,176,214,213,209,216,184,179"/>
+</map>
+</div>
+</div>
+<p><a href="testModAlphaCipher_8cpp_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Классы</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCipherFixture.html">CipherFixture</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Общая фикстура для тестов шифрования и расшифрования.  <a href="structCipherFixture.html#details">Подробнее...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:abeb867c052fc5c3c86c2da7965adc5f3" id="r_abeb867c052fc5c3c86c2da7965adc5f3"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="testModAlphaCipher_8cpp.html#abeb867c052fc5c3c86c2da7965adc5f3">utf8</a> (const std::wstring &amp;s)</td></tr>
+<tr class="memdesc:abeb867c052fc5c3c86c2da7965adc5f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Преобразование широкой строки в UTF-8 для CHECK_EQUAL.  <br /></td></tr>
+<tr class="separator:abeb867c052fc5c3c86c2da7965adc5f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Модульные тесты шифратора <a class="el" href="classmodAlphaCipher.html" title="Шифратор русскоязычных сообщений.">modAlphaCipher</a>. </p>
+<p>Содержит 27 тестов UnitTest++ из лабораторной работы №3. Наборы KeyTest, EncryptTest и DecryptTest проверяют ключ, зашифровывание и расшифровывание соответственно. Функция <a class="el" href="main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Запускает готовые примеры и проверяет обработку ошибочных данных.">main()</a> этого файла вызывает UnitTest::RunAllTests(). Тесты собираются отдельно от программы из <a class="el" href="main_8cpp.html" title="Демонстрация шифра Гронсфельда на русском алфавите.">main.cpp</a>. Данные для каждого теста приведены на странице scenarios. </p><dl class="section author"><dt>Автор</dt><dd>Фролов А. П., 25ПИ1 </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="testModAlphaCipher_8cpp_source.html">testModAlphaCipher.cpp</a></p>
+</div><h2 class="groupheader">Функции</h2>
+<a id="abeb867c052fc5c3c86c2da7965adc5f3" name="abeb867c052fc5c3c86c2da7965adc5f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abeb867c052fc5c3c86c2da7965adc5f3">&#9670;&#160;</a></span>utf8()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static std::string utf8 </td>
+          <td>(</td>
+          <td class="paramtype">const std::wstring &amp;&#160;</td>
+          <td class="paramname"><em>s</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Преобразование широкой строки в UTF-8 для CHECK_EQUAL. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">s</td><td>Исходная широкая строка. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Строка в кодировке UTF-8. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="testModAlphaCipher_8cpp_source.html">testModAlphaCipher.cpp</a> строка <a class="el" href="testModAlphaCipher_8cpp_source.html#l00021">21</a></p>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

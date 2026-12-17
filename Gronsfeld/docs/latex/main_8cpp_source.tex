@@ -1,0 +1,36 @@
+\doxysection{main.\+cpp}
+\hypertarget{main_8cpp_source}{}\label{main_8cpp_source}\mbox{\hyperlink{main_8cpp}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ <locale>}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{modAlphaCipher_8h}{modAlphaCipher.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00009}00009\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00020}\mbox{\hyperlink{main_8cpp_af1fa5c60106df6a2e30b34816dca094b}{00020}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{main_8cpp_af1fa5c60106df6a2e30b34816dca094b}{check}}(\textcolor{keyword}{const}\ wstring\&\ text,\ \textcolor{keyword}{const}\ wstring\&\ key,}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00021}00021\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ destructCipherText\ =\ \textcolor{keyword}{false})\ \{}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00022}00022\ \ \ \ \ wcout\ <<\ L\textcolor{stringliteral}{"{}key="{}}\ <<\ key\ <<\ L\textcolor{stringliteral}{"{};\ text="{}}\ <<\ text\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00023}00023\ \ \ \ \ \textcolor{keywordflow}{try}\ \{}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00024}00024\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}\ cipher(key);}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00025}00025\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ cipherText\ =\ cipher.\mbox{\hyperlink{classmodAlphaCipher_a5edc499881373a275a3cd14f0cab6c19}{encrypt}}(text);}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00026}00026\ \ \ \ \ \ \ \ \ wcout\ <<\ cipherText\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00027}00027\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (destructCipherText)\ cipherText.front()\ =\ L\textcolor{stringliteral}{'а'};}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00028}00028\ \ \ \ \ \ \ \ \ wcout\ <<\ cipher.\mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{decrypt}}(cipherText)\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00029}00029\ \ \ \ \ \}\ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{classcipher__error}{cipher\_error}}\&\ e)\ \{}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00030}00030\ \ \ \ \ \ \ \ \ wcout\ <<\ L\textcolor{stringliteral}{"{}Error:\ "{}}\ <<\ e.what()\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00031}00031\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00032}00032\ \}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00038}\mbox{\hyperlink{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{00038}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}}()\ \{}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00039}00039\ \ \ \ \ setlocale(LC\_ALL,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00040}00040\ \ \ \ \ \mbox{\hyperlink{main_8cpp_af1fa5c60106df6a2e30b34816dca094b}{check}}(L\textcolor{stringliteral}{"{}ПРОГРАММИРОВАНИЕ"{}},\ L\textcolor{stringliteral}{"{}КЛЮЧ"{}});}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00041}00041\ \ \ \ \ \mbox{\hyperlink{main_8cpp_af1fa5c60106df6a2e30b34816dca094b}{check}}(L\textcolor{stringliteral}{"{}Привет,\ мир!"{}},\ L\textcolor{stringliteral}{"{}секрет"{}});}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00042}00042\ \ \ \ \ \mbox{\hyperlink{main_8cpp_af1fa5c60106df6a2e30b34816dca094b}{check}}(L\textcolor{stringliteral}{"{}ПРИВЕТ"{}},\ L\textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00043}00043\ \ \ \ \ \mbox{\hyperlink{main_8cpp_af1fa5c60106df6a2e30b34816dca094b}{check}}(L\textcolor{stringliteral}{"{}ПРИВЕТ"{}},\ L\textcolor{stringliteral}{"{}КЛЮЧ123"{}});}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00044}00044\ \ \ \ \ \mbox{\hyperlink{main_8cpp_af1fa5c60106df6a2e30b34816dca094b}{check}}(L\textcolor{stringliteral}{"{}123"{}},\ L\textcolor{stringliteral}{"{}ПАРОЛЬ"{}});}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00045}00045\ \ \ \ \ \mbox{\hyperlink{main_8cpp_af1fa5c60106df6a2e30b34816dca094b}{check}}(L\textcolor{stringliteral}{"{}ПРИВЕТ"{}},\ L\textcolor{stringliteral}{"{}КЛЮЧ"{}},\ \textcolor{keyword}{true});}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00046}00046\ \ \ \ \ \textcolor{keywordflow}{try}\ \{\ \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}(L\textcolor{stringliteral}{"{}КЛЮЧ"{}}).\mbox{\hyperlink{classmodAlphaCipher_a941eab79d9ec1a8de4e1f9cf2a80ff35}{decrypt}}(L\textcolor{stringliteral}{"{}"{}});\ \}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00047}00047\ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{classcipher__error}{cipher\_error}}\&\ e)\ \{\ wcout\ <<\ e.what()\ <<\ endl;\ \}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00048}00048\ \}}
+
+\end{DoxyCode}

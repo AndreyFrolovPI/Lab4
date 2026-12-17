@@ -1,0 +1,82 @@
+\begin{theindex}
+
+  \item {alphaNum}
+    \subitem {modAlphaCipher}, \hyperpage{17}
+
+  \indexspace
+
+  \item {check}
+    \subitem {main.cpp}, \hyperpage{21}
+  \item {cipher}
+    \subitem {CipherFixture}, \hyperpage{9}
+  \item {cipher\_error}, \hyperpage{7}
+  \item {cipher\_error.h}, \hyperpage{19}
+  \item {CipherFixture}, \hyperpage{8}
+    \subitem {cipher}, \hyperpage{9}
+  \item {convert}
+    \subitem {modAlphaCipher}, \hyperpage{11}
+
+  \indexspace
+
+  \item {decrypt}
+    \subitem {modAlphaCipher}, \hyperpage{12}
+
+  \indexspace
+
+  \item {encrypt}
+    \subitem {modAlphaCipher}, \hyperpage{13}
+
+  \indexspace
+
+  \item {getValidCipherText}
+    \subitem {modAlphaCipher}, \hyperpage{14}
+  \item {getValidKey}
+    \subitem {modAlphaCipher}, \hyperpage{15}
+  \item {getValidOpenText}
+    \subitem {modAlphaCipher}, \hyperpage{16}
+
+  \indexspace
+
+  \item {key}
+    \subitem {modAlphaCipher}, \hyperpage{17}
+
+  \indexspace
+
+  \item {main}
+    \subitem {main.cpp}, \hyperpage{22}
+  \item {main.cpp}, \hyperpage{20}
+    \subitem {check}, \hyperpage{21}
+    \subitem {main}, \hyperpage{22}
+  \item {modAlphaCipher}, \hyperpage{9}
+    \subitem {alphaNum}, \hyperpage{17}
+    \subitem {convert}, \hyperpage{11}
+    \subitem {decrypt}, \hyperpage{12}
+    \subitem {encrypt}, \hyperpage{13}
+    \subitem {getValidCipherText}, \hyperpage{14}
+    \subitem {getValidKey}, \hyperpage{15}
+    \subitem {getValidOpenText}, \hyperpage{16}
+    \subitem {key}, \hyperpage{17}
+    \subitem {modAlphaCipher}, \hyperpage{10}
+    \subitem {numAlpha}, \hyperpage{17}
+  \item {modAlphaCipher.cpp}, \hyperpage{23}
+    \subitem {upper}, \hyperpage{24}
+  \item {modAlphaCipher.h}, \hyperpage{25}
+
+  \indexspace
+
+  \item {numAlpha}
+    \subitem {modAlphaCipher}, \hyperpage{17}
+
+  \indexspace
+
+  \item {testModAlphaCipher.cpp}, \hyperpage{27}
+    \subitem {utf8}, \hyperpage{28}
+
+  \indexspace
+
+  \item {upper}
+    \subitem {modAlphaCipher.cpp}, \hyperpage{24}
+  \item {utf8}
+    \subitem {testModAlphaCipher.cpp}, \hyperpage{28}
+
+\end{theindex}

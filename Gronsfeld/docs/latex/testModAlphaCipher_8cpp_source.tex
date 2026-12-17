@@ -1,0 +1,117 @@
+\doxysection{test\+Mod\+Alpha\+Cipher.\+cpp}
+\hypertarget{testModAlphaCipher_8cpp_source}{}\label{testModAlphaCipher_8cpp_source}\mbox{\hyperlink{testModAlphaCipher_8cpp}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <UnitTest++/UnitTest++.h>}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00012}00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{modAlphaCipher_8h}{modAlphaCipher.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <codecvt>}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <locale>}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00016}00016\ \textcolor{comment}{//\ CHECK\_EQUAL\ выводит\ обычные\ строки\ UTF-\/8,\ а\ шифраторы\ используют\ wstring.}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00021}\mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{00021}}\ \textcolor{keyword}{static}\ std::string\ \mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(\textcolor{keyword}{const}\ std::wstring\&\ s)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00022}00022\ \ \ \ \ \textcolor{keywordflow}{return}\ std::wstring\_convert<std::codecvt\_utf8<wchar\_t>>().to\_bytes(s);}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00023}00023\ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00028}\mbox{\hyperlink{structCipherFixture}{00028}}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structCipherFixture}{CipherFixture}}\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00029}\mbox{\hyperlink{structCipherFixture_ac3844a891c3f59f8bdb4a61a945b08e8}{00029}}\ \ \ \ \ \mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}\ \mbox{\hyperlink{structCipherFixture_ac3844a891c3f59f8bdb4a61a945b08e8}{cipher}}\{L\textcolor{stringliteral}{"{}Б"{}}\};\ }
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00030}00030\ \};}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00032}00032\ \textcolor{comment}{//\ Макросы\ UnitTest++\ и\ вторая\ точка\ входа\ описаны\ в\ разделе\ сценариев\ и\ в\ описании\ файла.}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00034}00034\ \textcolor{comment}{//\ Проверки\ допустимых\ и\ недопустимых\ ключей.}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00035}00035\ SUITE(KeyTest)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00036}00036\ \ \ \ \ TEST(ValidKey)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00037}00037\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}БВГБВ"{}}),\ \mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}(L\textcolor{stringliteral}{"{}БВГ"{}}).encrypt(L\textcolor{stringliteral}{"{}ААААА"{}})));}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00038}00038\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00039}00039\ \ \ \ \ TEST(LongKey)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00040}00040\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}БВГДЕ"{}}),\ \mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}(L\textcolor{stringliteral}{"{}БВГДЕЁЖЗИЙ"{}}).encrypt(L\textcolor{stringliteral}{"{}ААААА"{}})));}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00041}00041\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00042}00042\ \ \ \ \ TEST(LowCaseKey)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00043}00043\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}БВГБВ"{}}),\ \mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}(L\textcolor{stringliteral}{"{}бвг"{}}).encrypt(L\textcolor{stringliteral}{"{}ААААА"{}})));}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00044}00044\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00045}00045\ \ \ \ \ TEST(DigitsInKey)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00046}00046\ \ \ \ \ \ \ \ \ CHECK\_THROW(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}\ cp(L\textcolor{stringliteral}{"{}Б1"{}}),\ \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00047}00047\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00048}00048\ \ \ \ \ TEST(PunctuationInKey)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00049}00049\ \ \ \ \ \ \ \ \ CHECK\_THROW(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}\ cp(L\textcolor{stringliteral}{"{}Б,В"{}}),\ \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00050}00050\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00051}00051\ \ \ \ \ TEST(WhitespaceInKey)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00052}00052\ \ \ \ \ \ \ \ \ CHECK\_THROW(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}\ cp(L\textcolor{stringliteral}{"{}Б\ В"{}}),\ \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00053}00053\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00054}00054\ \ \ \ \ TEST(EmptyKey)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00055}00055\ \ \ \ \ \ \ \ \ CHECK\_THROW(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}\ cp(L\textcolor{stringliteral}{"{}"{}}),\ \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00056}00056\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00057}00057\ \ \ \ \ TEST(WeakKey)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00058}00058\ \ \ \ \ \ \ \ \ CHECK\_THROW(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}\ cp(L\textcolor{stringliteral}{"{}ААА"{}}),\ \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00059}00059\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00060}00060\ \ \ \ \ TEST(MostlyZeroKey)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00061}00061\ \ \ \ \ \ \ \ \ CHECK\_THROW(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}\ cp(L\textcolor{stringliteral}{"{}ААБ"{}}),\ \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00062}00062\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00063}00063\ \ \ \ \ TEST(HalfZeroKey)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00064}00064\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}АБАБ"{}}),\ \mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}(L\textcolor{stringliteral}{"{}АБ"{}}).encrypt(L\textcolor{stringliteral}{"{}АААА"{}})));}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00065}00065\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00066}00066\ \ \ \ \ TEST(LatinKey)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00067}00067\ \ \ \ \ \ \ \ \ CHECK\_THROW(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}\ cp(L\textcolor{stringliteral}{"{}B"{}}),\ \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00068}00068\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00069}00069\ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00070}00070\ }
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00071}00071\ \textcolor{comment}{//\ Проверки\ зашифровывания\ и\ обработки\ ошибок\ открытого\ текста.}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00072}00072\ SUITE(EncryptTest)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00073}00073\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ UpCaseString)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00074}00074\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}БВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯА"{}}),\ \mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(cipher.encrypt(L\textcolor{stringliteral}{"{}АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"{}})));}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00075}00075\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00076}00076\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ LowCaseString)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00077}00077\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}БВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯА"{}}),\ \mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(cipher.encrypt(L\textcolor{stringliteral}{"{}абвгдеёжзийклмнопрстуфхцчшщъыьэюя"{}})));}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00078}00078\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00079}00079\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ StringWithWhitespaceAndPunct)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00080}00080\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}БВГДЕЁЖЗИ"{}}),\ \mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(cipher.encrypt(L\textcolor{stringliteral}{"{}АБВ,\ ГДЕ!\ ЁЖЗ"{}})));}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00081}00081\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00082}00082\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ StringWithNumbers)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00083}00083\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}БВГДЕЁ"{}}),\ \mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(cipher.encrypt(L\textcolor{stringliteral}{"{}АБВ\ 2026\ ГДЕ"{}})));}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00084}00084\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00085}00085\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ EmptyString)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00086}00086\ \ \ \ \ \ \ \ \ CHECK\_THROW(cipher.encrypt(L\textcolor{stringliteral}{"{}"{}}),\ \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00087}00087\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00088}00088\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ NoAlphaString)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00089}00089\ \ \ \ \ \ \ \ \ CHECK\_THROW(cipher.encrypt(L\textcolor{stringliteral}{"{}1234+8765=9999"{}}),\ \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00090}00090\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00091}00091\ \ \ \ \ TEST(MaxShiftKey)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00092}00092\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}ЯАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮ"{}}),\ \mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}(L\textcolor{stringliteral}{"{}Я"{}}).encrypt(L\textcolor{stringliteral}{"{}АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"{}})));}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00093}00093\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00094}00094\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ YoLetter)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00095}00095\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}ЖЖ"{}}),\ \mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(cipher.encrypt(L\textcolor{stringliteral}{"{}ёЁ"{}})));}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00096}00096\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00097}00097\ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00098}00098\ }
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00099}00099\ \textcolor{comment}{//\ Проверки\ расшифровывания\ и\ обработки\ ошибок\ шифртекста.}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00100}00100\ SUITE(DecryptTest)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00101}00101\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ UpCaseString)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00102}00102\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"{}}),\ \mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(cipher.decrypt(L\textcolor{stringliteral}{"{}БВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯА"{}})));}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00103}00103\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00104}00104\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ LowCaseString)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00105}00105\ \ \ \ \ \ \ \ \ CHECK\_THROW(cipher.decrypt(L\textcolor{stringliteral}{"{}бВГ"{}}),\ \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00106}00106\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00107}00107\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ WhitespaceString)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00108}00108\ \ \ \ \ \ \ \ \ CHECK\_THROW(cipher.decrypt(L\textcolor{stringliteral}{"{}Б\ ВГ"{}}),\ \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00109}00109\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00110}00110\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ DigitsString)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00111}00111\ \ \ \ \ \ \ \ \ CHECK\_THROW(cipher.decrypt(L\textcolor{stringliteral}{"{}БВ1"{}}),\ \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00112}00112\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00113}00113\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ PunctString)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00114}00114\ \ \ \ \ \ \ \ \ CHECK\_THROW(cipher.decrypt(L\textcolor{stringliteral}{"{}Б,В"{}}),\ \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00115}00115\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00116}00116\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ EmptyString)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00117}00117\ \ \ \ \ \ \ \ \ CHECK\_THROW(cipher.decrypt(L\textcolor{stringliteral}{"{}"{}}),\ \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00118}00118\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00119}00119\ \ \ \ \ TEST(MaxShiftKey)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00120}00120\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"{}}),\ \mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(\mbox{\hyperlink{classmodAlphaCipher}{modAlphaCipher}}(L\textcolor{stringliteral}{"{}Я"{}}).decrypt(L\textcolor{stringliteral}{"{}ЯАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮ"{}})));}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00121}00121\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00122}00122\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ LatinString)\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00123}00123\ \ \ \ \ \ \ \ \ CHECK\_THROW(cipher.decrypt(L\textcolor{stringliteral}{"{}ABC"{}}),\ \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00124}00124\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00125}00125\ \}}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00126}00126\ }
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00130}00130\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}}()\ \{}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00131}00131\ \ \ \ \ \textcolor{keywordflow}{return}\ UnitTest::RunAllTests();}
+\DoxyCodeLine{\Hypertarget{testModAlphaCipher_8cpp_source_l00132}00132\ \}}
+
+\end{DoxyCode}

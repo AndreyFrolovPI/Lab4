@@ -1,0 +1,15 @@
+<map id="modAlphaCipher::convert" name="modAlphaCipher::convert">
+<area shape="rect" id="Node000001" title="Преобразование строки в числовой вектор." alt="" coords="468,55,655,80"/>
+<area shape="rect" id="Node000002" href="$classmodAlphaCipher.html#a941eab79d9ec1a8de4e1f9cf2a80ff35" title="Расшифровывание шифртекста." alt="" coords="225,55,411,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="454,70,412,70,412,65,454,65"/>
+<area shape="rect" id="Node000005" href="$classmodAlphaCipher.html#a5edc499881373a275a3cd14f0cab6c19" title="Зашифровывание открытого текста." alt="" coords="225,5,411,31"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="484,55,381,33,382,28,485,49"/>
+<area shape="rect" id="Node000006" href="$classmodAlphaCipher.html#a314fca132f4e74faca280b7c1fad7cb5" title="Создание шифратора с заданным ключом." alt="" coords="216,105,420,145"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="494,86,404,107,403,102,493,81"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html#af1fa5c60106df6a2e30b34816dca094b" title="Шифрует сообщение и выводит результат обратного преобразования." alt="" coords="108,5,168,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="250,54,215,45,168,30,169,25,217,39,252,49"/>
+<area shape="rect" id="Node000004" href="$main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Запускает готовые примеры и проверяет обработку ошибочных данных." alt="" coords="5,31,60,56"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="211,61,60,48,61,43,211,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="95,31,61,39,59,34,94,26"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="211,21,168,21,168,15,211,15"/>
+</map>

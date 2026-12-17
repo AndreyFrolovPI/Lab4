@@ -1,0 +1,44 @@
+\doxysection{Route\+Cipher.\+cpp}
+\hypertarget{RouteCipher_8cpp_source}{}\label{RouteCipher_8cpp_source}\mbox{\hyperlink{RouteCipher_8cpp}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{RouteCipher_8h}{RouteCipher.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00006}\mbox{\hyperlink{classRouteCipher_a8ac57390bf6b41cc981ec921ab9e8aae}{00006}}\ \mbox{\hyperlink{classRouteCipher_a8ac57390bf6b41cc981ec921ab9e8aae}{RouteCipher::RouteCipher}}(\textcolor{keywordtype}{int}\ key)\ \{}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00007}00007\ \ \ \ \ \textcolor{keywordflow}{if}\ (key\ <=\ 0)\ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Key\ must\ be\ greater\ than\ 0"{}});}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00008}00008\ \ \ \ \ \mbox{\hyperlink{classRouteCipher_afc1678960d34eb3d1c7a708226cb4487}{cols}}\ =\ key;}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00009}00009\ \}}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00010}\mbox{\hyperlink{classRouteCipher_ababf46a53a39ce2a2c8e65ebd2b9e7c7}{00010}}\ std::wstring\ \mbox{\hyperlink{classRouteCipher_ababf46a53a39ce2a2c8e65ebd2b9e7c7}{RouteCipher::encrypt}}(\textcolor{keyword}{const}\ std::wstring\&\ text)\ \{}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00011}00011\ \ \ \ \ \textcolor{keywordflow}{if}\ (text.empty())\ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Empty\ open\ text"{}});}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00012}00012\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ n\ =\ text.size();}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00013}00013\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ k\ =\ std::min(n,\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{size\_t}\textcolor{keyword}{>}(\mbox{\hyperlink{classRouteCipher_afc1678960d34eb3d1c7a708226cb4487}{cols}}));}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00014}00014\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ rows\ =\ 1\ +\ (n\ -\/\ 1)\ /\ k;}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00015}00015\ \ \ \ \ std::wstring\ result;}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00016}00016\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ c\ =\ k;\ c-\/-\/\ >\ 0;)\ \{}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00017}00017\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ r\ =\ 0;\ r\ <\ rows;\ ++r)\ \{}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00018}00018\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (r\ <=\ (n\ -\/\ 1\ -\/\ c)\ /\ k)}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00019}00019\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ result\ +=\ text[r\ *\ k\ +\ c];}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00020}00020\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00021}00021\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00022}00022\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00023}00023\ \}}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00024}\mbox{\hyperlink{classRouteCipher_a2cd9dc5fbbeb1a6c76d53f4551f47181}{00024}}\ std::wstring\ \mbox{\hyperlink{classRouteCipher_a2cd9dc5fbbeb1a6c76d53f4551f47181}{RouteCipher::decrypt}}(\textcolor{keyword}{const}\ std::wstring\&\ cipher\_text)\ \{}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00025}00025\ \ \ \ \ \textcolor{keywordflow}{if}\ (cipher\_text.empty())\ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classcipher__error}{cipher\_error}}(\textcolor{stringliteral}{"{}Empty\ cipher\ text"{}});}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00026}00026\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ n\ =\ cipher\_text.size();}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00027}00027\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ k\ =\ std::min(n,\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{size\_t}\textcolor{keyword}{>}(\mbox{\hyperlink{classRouteCipher_afc1678960d34eb3d1c7a708226cb4487}{cols}}));}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00028}00028\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ rows\ =\ 1\ +\ (n\ -\/\ 1)\ /\ k;}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00029}00029\ \ \ \ \ std::vector<std::wstring>\ grid\_cols(k);}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00030}00030\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ cipher\_idx\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00031}00031\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ c\ =\ k;\ c-\/-\/\ >\ 0;)\ \{}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00032}00032\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ col\_len\ =\ 1\ +\ (n\ -\/\ 1\ -\/\ c)\ /\ k;}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00033}00033\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ r\ =\ 0;\ r\ <\ col\_len;\ ++r)}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00034}00034\ \ \ \ \ \ \ \ \ \ \ \ \ grid\_cols[c]\ +=\ cipher\_text[cipher\_idx++];}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00035}00035\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00036}00036\ \ \ \ \ std::wstring\ result;}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00037}00037\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ r\ =\ 0;\ r\ <\ rows;\ ++r)}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00038}00038\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ c\ =\ 0;\ c\ <\ k;\ ++c)}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00039}00039\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (r\ <\ grid\_cols[c].size())\ result\ +=\ grid\_cols[c][r];}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00040}00040\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{RouteCipher_8cpp_source_l00041}00041\ \}}
+
+\end{DoxyCode}

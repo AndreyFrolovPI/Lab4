@@ -1,0 +1,99 @@
+\doxysection{test\+Route\+Cipher.\+cpp}
+\hypertarget{testRouteCipher_8cpp_source}{}\label{testRouteCipher_8cpp_source}\mbox{\hyperlink{testRouteCipher_8cpp}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <UnitTest++/UnitTest++.h>}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00012}00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{RouteCipher_8h}{RouteCipher.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <codecvt>}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <locale>}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00016}00016\ \textcolor{comment}{//\ CHECK\_EQUAL\ выводит\ обычные\ строки\ UTF-\/8,\ а\ шифраторы\ используют\ wstring.}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00021}\mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{00021}}\ \textcolor{keyword}{static}\ std::string\ \mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(\textcolor{keyword}{const}\ std::wstring\&\ s)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00022}00022\ \ \ \ \ \textcolor{keywordflow}{return}\ std::wstring\_convert<std::codecvt\_utf8<wchar\_t>>().to\_bytes(s);}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00023}00023\ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00028}\mbox{\hyperlink{structCipherFixture}{00028}}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structCipherFixture}{CipherFixture}}\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00029}\mbox{\hyperlink{structCipherFixture_a58c4ee63e76f09654881d9ca89a9b0dc}{00029}}\ \ \ \ \ \mbox{\hyperlink{classRouteCipher}{RouteCipher}}\ \mbox{\hyperlink{structCipherFixture_a58c4ee63e76f09654881d9ca89a9b0dc}{cipher}}\{3\};\ }
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00030}00030\ \};}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00032}00032\ \textcolor{comment}{//\ Макросы\ UnitTest++\ и\ вторая\ точка\ входа\ описаны\ в\ разделе\ сценариев\ и\ в\ описании\ файла.}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00034}00034\ \textcolor{comment}{//\ Проверки\ допустимых\ и\ недопустимых\ ключей.}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00035}00035\ SUITE(KeyTest)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00036}00036\ \ \ \ \ TEST(ValidKey)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00037}00037\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}ВЕБДАГ"{}}),\ \mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(\mbox{\hyperlink{classRouteCipher}{RouteCipher}}(3).encrypt(L\textcolor{stringliteral}{"{}АБВГДЕ"{}})));}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00038}00038\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00039}00039\ \ \ \ \ TEST(ZeroKey)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00040}00040\ \ \ \ \ \ \ \ \ CHECK\_THROW(\mbox{\hyperlink{classRouteCipher}{RouteCipher}}\ cp(0),\ \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00041}00041\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00042}00042\ \ \ \ \ TEST(NegativeKey)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00043}00043\ \ \ \ \ \ \ \ \ CHECK\_THROW(\mbox{\hyperlink{classRouteCipher}{RouteCipher}}\ cp(-\/3),\ \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00044}00044\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00045}00045\ \ \ \ \ TEST(OneColumn)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00046}00046\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}АБВ"{}}),\ \mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(\mbox{\hyperlink{classRouteCipher}{RouteCipher}}(1).encrypt(L\textcolor{stringliteral}{"{}АБВ"{}})));}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00047}00047\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00048}00048\ \ \ \ \ TEST(KeyLargerThanText)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00049}00049\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}ВБА"{}}),\ \mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(\mbox{\hyperlink{classRouteCipher}{RouteCipher}}(10).encrypt(L\textcolor{stringliteral}{"{}АБВ"{}})));}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00050}00050\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00051}00051\ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00053}00053\ \textcolor{comment}{//\ Проверки\ зашифровывания\ и\ обработки\ ошибок\ открытого\ текста.}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00054}00054\ SUITE(EncryptTest)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00055}00055\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ FullTable)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00056}00056\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}ВЕБДАГ"{}}),\ \mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(cipher.encrypt(L\textcolor{stringliteral}{"{}АБВГДЕ"{}})));}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00057}00057\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00058}00058\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ IncompleteTable)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00059}00059\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}ВЕБДАГЖ"{}}),\ \mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(cipher.encrypt(L\textcolor{stringliteral}{"{}АБВГДЕЖ"{}})));}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00060}00060\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00061}00061\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ SingleChar)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00062}00062\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}Ё"{}}),\ \mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(cipher.encrypt(L\textcolor{stringliteral}{"{}Ё"{}})));}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00063}00063\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00064}00064\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ MixedText)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00065}00065\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}б?\ 2А!"{}}),\ \mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(cipher.encrypt(L\textcolor{stringliteral}{"{}А\ б!2?"{}})));}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00066}00066\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00067}00067\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ EmptyString)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00068}00068\ \ \ \ \ \ \ \ \ CHECK\_THROW(cipher.encrypt(L\textcolor{stringliteral}{"{}"{}}),\ \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00069}00069\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00070}00070\ \ \ \ \ TEST(OneColumn)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00071}00071\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}Привет!"{}}),\ \mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(\mbox{\hyperlink{classRouteCipher}{RouteCipher}}(1).encrypt(L\textcolor{stringliteral}{"{}Привет!"{}})));}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00072}00072\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00073}00073\ \ \ \ \ TEST(WideTable)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00074}00074\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}ВБА"{}}),\ \mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(\mbox{\hyperlink{classRouteCipher}{RouteCipher}}(10).encrypt(L\textcolor{stringliteral}{"{}АБВ"{}})));}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00075}00075\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00076}00076\ \ \ \ \ TEST(FiveColumns)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00077}00077\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}ЕВИРПТ"{}}),\ \mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(\mbox{\hyperlink{classRouteCipher}{RouteCipher}}(5).encrypt(L\textcolor{stringliteral}{"{}ПРИВЕТ"{}})));}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00078}00078\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00079}00079\ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00080}00080\ }
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00081}00081\ \textcolor{comment}{//\ Проверки\ расшифровывания\ и\ обработки\ ошибок\ шифртекста.}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00082}00082\ SUITE(DecryptTest)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00083}00083\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ FullTable)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00084}00084\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}АБВГДЕ"{}}),\ \mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(cipher.decrypt(L\textcolor{stringliteral}{"{}ВЕБДАГ"{}})));}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00085}00085\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00086}00086\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ IncompleteTable)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00087}00087\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}АБВГДЕЖ"{}}),\ \mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(cipher.decrypt(L\textcolor{stringliteral}{"{}ВЕБДАГЖ"{}})));}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00088}00088\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00089}00089\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ SingleChar)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00090}00090\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}Ё"{}}),\ \mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(cipher.decrypt(L\textcolor{stringliteral}{"{}Ё"{}})));}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00091}00091\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00092}00092\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ MixedText)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00093}00093\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}А\ б!2?"{}}),\ \mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(cipher.decrypt(L\textcolor{stringliteral}{"{}б?\ 2А!"{}})));}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00094}00094\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00095}00095\ \ \ \ \ TEST\_FIXTURE(\mbox{\hyperlink{structCipherFixture}{CipherFixture}},\ EmptyString)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00096}00096\ \ \ \ \ \ \ \ \ CHECK\_THROW(cipher.decrypt(L\textcolor{stringliteral}{"{}"{}}),\ \mbox{\hyperlink{classcipher__error}{cipher\_error}});}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00097}00097\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00098}00098\ \ \ \ \ TEST(OneColumn)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00099}00099\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}Привет!"{}}),\ \mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(\mbox{\hyperlink{classRouteCipher}{RouteCipher}}(1).decrypt(L\textcolor{stringliteral}{"{}Привет!"{}})));}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00100}00100\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00101}00101\ \ \ \ \ TEST(WideTable)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00102}00102\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}АБВ"{}}),\ \mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(\mbox{\hyperlink{classRouteCipher}{RouteCipher}}(10).decrypt(L\textcolor{stringliteral}{"{}ВБА"{}})));}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00103}00103\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00104}00104\ \ \ \ \ TEST(FiveColumns)\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00105}00105\ \ \ \ \ \ \ \ \ CHECK\_EQUAL(\mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(L\textcolor{stringliteral}{"{}ПРИВЕТ"{}}),\ \mbox{\hyperlink{testRouteCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}}(\mbox{\hyperlink{classRouteCipher}{RouteCipher}}(5).decrypt(L\textcolor{stringliteral}{"{}ЕВИРПТ"{}})));}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00106}00106\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00107}00107\ \}}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00108}00108\ }
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00112}00112\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}}()\ \{}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00113}00113\ \ \ \ \ \textcolor{keywordflow}{return}\ UnitTest::RunAllTests();}
+\DoxyCodeLine{\Hypertarget{testRouteCipher_8cpp_source_l00114}00114\ \}}
+
+\end{DoxyCode}

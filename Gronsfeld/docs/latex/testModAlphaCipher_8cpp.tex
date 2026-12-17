@@ -1,0 +1,66 @@
+\doxysection{Файл test\+Mod\+Alpha\+Cipher.\+cpp}
+\hypertarget{testModAlphaCipher_8cpp}{}\label{testModAlphaCipher_8cpp}\index{testModAlphaCipher.cpp@{testModAlphaCipher.cpp}}
+
+
+Модульные тесты шифратора \doxylink{classmodAlphaCipher}{mod\+Alpha\+Cipher}.  
+
+
+{\ttfamily \#include $<$Unit\+Test++/\+Unit\+Test++.\+h$>$}\newline
+{\ttfamily \#include "{}mod\+Alpha\+Cipher.\+h"{}}\newline
+{\ttfamily \#include $<$codecvt$>$}\newline
+{\ttfamily \#include $<$locale$>$}\newline
+Граф включаемых заголовочных файлов для test\+Mod\+Alpha\+Cipher.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{testModAlphaCipher_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Классы}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structCipherFixture}{Cipher\+Fixture}}
+\begin{DoxyCompactList}\small\item\em Общая фикстура для тестов шифрования и расшифрования. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+static std\+::string \mbox{\hyperlink{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}{utf8}} (const std\+::wstring \&s)
+\begin{DoxyCompactList}\small\item\em Преобразование широкой строки в UTF-\/8 для CHECK\+\_\+\+EQUAL. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Модульные тесты шифратора \doxylink{classmodAlphaCipher}{mod\+Alpha\+Cipher}. 
+
+Содержит 27 тестов Unit\+Test++ из лабораторной работы №3. Наборы Key\+Test, Encrypt\+Test и Decrypt\+Test проверяют ключ, зашифровывание и расшифровывание соответственно. Функция \doxylink{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main()} этого файла вызывает Unit\+Test\+::\+Run\+All\+Tests(). Тесты собираются отдельно от программы из \doxylink{main_8cpp}{main.\+cpp}. Данные для каждого теста приведены на странице scenarios. \begin{DoxyAuthor}{Автор}
+Фролов А. П., 25ПИ1 
+\end{DoxyAuthor}
+
+
+См. определение в файле \mbox{\hyperlink{testModAlphaCipher_8cpp_source}{test\+Mod\+Alpha\+Cipher.\+cpp}}
+
+
+
+\doxysubsection{Функции}
+\Hypertarget{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3}\label{testModAlphaCipher_8cpp_abeb867c052fc5c3c86c2da7965adc5f3} 
+\index{testModAlphaCipher.cpp@{testModAlphaCipher.cpp}!utf8@{utf8}}
+\index{utf8@{utf8}!testModAlphaCipher.cpp@{testModAlphaCipher.cpp}}
+\doxysubsubsection{\texorpdfstring{utf8()}{utf8()}}
+{\footnotesize\ttfamily static std\+::string utf8 (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Преобразование широкой строки в UTF-\/8 для CHECK\+\_\+\+EQUAL. 
+
+
+\begin{DoxyParams}[1]{Аргументы}
+\mbox{\texttt{ in}}  & {\em s} & Исходная широкая строка. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Строка в кодировке UTF-\/8. 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{testModAlphaCipher_8cpp_source}{test\+Mod\+Alpha\+Cipher.\+cpp}} строка \mbox{\hyperlink{testModAlphaCipher_8cpp_source_l00021}{21}}
+

@@ -1,0 +1,111 @@
+\doxysection{Файл main.\+cpp}
+\hypertarget{main_8cpp}{}\label{main_8cpp}\index{main.cpp@{main.cpp}}
+
+
+Консольная программа для шифра табличной маршрутной перестановки.  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include $<$locale$>$}\newline
+{\ttfamily \#include "{}Route\+Cipher.\+h"{}}\newline
+Граф включаемых заголовочных файлов для main.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{main_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{main_8cpp_ac9350fb02900c218f2ed6a521ac75f00}{read\+Int}} (const wstring \&prompt)
+\begin{DoxyCompactList}\small\item\em Считывает из строки одно целое число. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
+\begin{DoxyCompactList}\small\item\em Запрашивает ключ, затем повторяет выбор операции до ввода 0 или конца потока. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Консольная программа для шифра табличной маршрутной перестановки. 
+
+\begin{DoxyAuthor}{Автор}
+Фролов А. П., 25ПИ1 
+\end{DoxyAuthor}
+
+
+См. определение в файле \mbox{\hyperlink{main_8cpp_source}{main.\+cpp}}
+
+
+
+\doxysubsection{Функции}
+\Hypertarget{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}\label{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4} 
+\index{main.cpp@{main.cpp}!main@{main}}
+\index{main@{main}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Запрашивает ключ, затем повторяет выбор операции до ввода 0 или конца потока. 
+
+\begin{DoxyReturn}{Возвращает}
+Ноль при штатном завершении программы. 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{main_8cpp_source}{main.\+cpp}} строка \mbox{\hyperlink{main_8cpp_source_l00035}{35}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{RouteCipher_8cpp_source_l00024}{Route\+Cipher\+::decrypt()}}, \mbox{\hyperlink{RouteCipher_8cpp_source_l00010}{Route\+Cipher\+::encrypt()}} и \mbox{\hyperlink{main_8cpp_source_l00020}{read\+Int()}}.
+
+Граф вызовов\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=276pt]{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{main_8cpp_ac9350fb02900c218f2ed6a521ac75f00}\label{main_8cpp_ac9350fb02900c218f2ed6a521ac75f00} 
+\index{main.cpp@{main.cpp}!readInt@{readInt}}
+\index{readInt@{readInt}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{readInt()}{readInt()}}
+{\footnotesize\ttfamily int read\+Int (\begin{DoxyParamCaption}\item[{const wstring \&}]{prompt }\end{DoxyParamCaption})}
+
+
+
+Считывает из строки одно целое число. 
+
+
+\begin{DoxyParams}[1]{Аргументы}
+\mbox{\texttt{ in}}  & {\em prompt} & Приглашение для ввода ключа или номера операции. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Число типа int. Пробелы до и после числа допускаются. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если число отсутствует, выходит за диапазон int или строка содержит лишние непробельные символы. \\
+\hline
+{\em std\+::runtime\+\_\+error} & Если прочитать строку не удалось. \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{main_8cpp_source}{main.\+cpp}} строка \mbox{\hyperlink{main_8cpp_source_l00020}{20}}
+
+
+
+Используется в \mbox{\hyperlink{main_8cpp_source_l00035}{main()}}.
+
+Граф вызова функции\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=208pt]{main_8cpp_ac9350fb02900c218f2ed6a521ac75f00_icgraph}
+\end{center}
+\end{figure}
